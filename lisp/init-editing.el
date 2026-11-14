@@ -144,12 +144,18 @@
 (setq super-save-auto-save-when-idle t
       super-save-idle-duration 5
       super-save-silent t
-      super-save-remote-files nil
-      super-save-delete-trailing-whitespace 'except-current-line)
+      super-save-remote-files nil)
 (add-to-list 'super-save-triggers 'ace-window)
 (add-to-list 'super-save-triggers 'mouse-drag-region)
 (add-to-list 'super-save-triggers 'switch-to-buffer)
 (add-to-list 'super-save-hook-triggers 'find-file-hook)
 (super-save-mode +1)
+
+
+(require 'whitespace-cleanup-mode)
+(setq whitespace-cleanup-mode-preserve-point t)
+(global-whitespace-cleanup-mode 1)
+
+
 
 (provide 'init-editing)
