@@ -85,10 +85,6 @@
 	path = lib/colorful-mode
 	url = https://github.com/DevelopmentCool2449/colorful-mode
 	ignore = untracked
-[submodule "company"]
-	path = lib/company
-	url = https://github.com/company-mode/company-mode
-	ignore = untracked
 [submodule "cond-let"]
 	path = lib/cond-let
 	url = https://github.com/tarsius/cond-let.git
@@ -172,10 +168,6 @@
 	path = lib/epkg
 	url = https://github.com/emacscollective/epkg
 	ignore = untracked
-[submodule "epl"]
-	path = lib/epl
-	url = http://github.com/cask/epl
-	ignore = untracked
 [submodule "expand-region"]
 	path = lib/expand-region
 	url = https://github.com/magnars/expand-region.el
@@ -191,10 +183,6 @@
 [submodule "ghostel"]
 	path = lib/ghostel
 	url = https://github.com/dakra/ghostel.git
-	ignore = untracked
-[submodule "ghub"]
-	path = lib/ghub
-	url = https://github.com/magit/ghub
 	ignore = untracked
 [submodule "git-modes"]
 	path = lib/git-modes
@@ -351,10 +339,6 @@
 	path = lib/org-count-words
 	url = https://github.com/zkazure/org-count-words.git
 	ignore = untracked
-[submodule "org-fragtog"]
-	path = lib/org-fragtog
-	url = https://github.com/io12/org-fragtog
-	ignore = untracked
 [submodule "org-mode"]
 	path = lib/org-mode
 	url = https://git.sr.ht/~bzg/org-mode
@@ -397,10 +381,6 @@
 	path = lib/parseclj
 	url = https://github.com/clojure-emacs/parseclj
 	ignore = untracked
-[submodule "parseedn"]
-	path = lib/parseedn
-	url = https://github.com/clojure-emacs/parseedn
-	ignore = untracked
 [submodule "pdd"]
 	path = lib/pdd
 	url = https://github.com/lorniu/pdd.el
@@ -408,10 +388,6 @@
 [submodule "pfuture"]
 	path = lib/pfuture
 	url = https://github.com/Alexander-Miller/pfuture
-	ignore = untracked
-[submodule "popper"]
-	path = lib/popper
-	url = https://github.com/karthink/popper
 	ignore = untracked
 [submodule "popup"]
 	path = lib/popup
@@ -452,18 +428,6 @@
 [submodule "s"]
 	path = lib/s
 	url = https://github.com/magnars/s.el
-	ignore = untracked
-[submodule "sesman"]
-	path = lib/sesman
-	url = https://github.com/vspinu/sesman
-	ignore = untracked
-[submodule "shrink-path"]
-	path = lib/shrink-path
-	url = https://gitlab.com/bennya/shrink-path.el
-	ignore = untracked
-[submodule "shut-up"]
-	path = lib/shut-up
-	url = http://github.com/rejeep/shut-up.el
 	ignore = untracked
 [submodule "simple-httpd"]
 	path = lib/simple-httpd
@@ -550,10 +514,6 @@
 [submodule "vundo"]
 	path = lib/vundo
 	url = https://github.com/casouri/vundo
-	ignore = untracked
-[submodule "web-server"]
-	path = lib/web-server
-	url = https://github.com/eschulte/emacs-web-server
 	ignore = untracked
 [submodule "websocket"]
 	path = lib/websocket
