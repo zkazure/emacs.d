@@ -114,17 +114,21 @@
 (with-eval-after-load 'visual-regexp
   (define-key global-map (kbd "C-c M") 'vr/mc-mark))
 
+
 (require 'visual-regexp-rx)
 (setq vr/engine 'rx)
 
+
 (require 'colorful-mode)
-(setq global-colorful-mode t
-      colorful-use-prefix t
+(setq colorful-use-prefix t
       colorful-only-strings 'only-prog
       css-fontify-colors nil)
-;; (add-to-list 'global-colorful-modes 'helpful-mode)
+(global-colorful-mode 1)
+(add-to-list 'global-colorful-modes 'helpful-mode)
+
 
 (require 'vundo)
+
 
 (require 'highlight-parentheses)
 ;; highlight-parentheses 只会渲染设置的数量
@@ -138,6 +142,7 @@
        (face-attribute 'diff-refine-removed :background)
        (face-attribute 'diff-refine-added :background)))
 (add-hook 'prog-mode-hook #'highlight-parentheses-mode)
+
 
 (require 'super-save)
 (setq auto-save-default nil)
