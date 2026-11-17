@@ -207,6 +207,9 @@
 	path = lib/gptel-magit
 	url = https://github.com/ragnard/gptel-magit
 	ignore = untracked
+[submodule "graphviz-dot-mode"]
+	path = lib/graphviz-dot-mode
+	url = https://github.com/ppareit/graphviz-dot-mode
 [submodule "gt"]
 	path = lib/gt
 	url = https://github.com/lorniu/gt.el

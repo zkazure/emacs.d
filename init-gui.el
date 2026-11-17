@@ -73,6 +73,7 @@
 (require 'init-yaml)
 (require 'init-mermaid)
 (require 'init-sql)
+(require 'init-dot)
 
 (require 'init-misc)
 
