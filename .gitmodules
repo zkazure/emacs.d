@@ -290,10 +290,6 @@
 	path = lib/mcp
 	url = https://github.com/lizqwerscott/mcp.el
 	ignore = untracked
-[submodule "mermaid-mode"]
-	path = lib/mermaid-mode
-	url = https://github.com/abrochard/mermaid-mode
-	ignore = untracked
 [submodule "move-text"]
 	path = lib/move-text
 	url = https://github.com/emacsfodder/move-text
@@ -321,10 +317,6 @@
 [submodule "no-littering"]
 	path = lib/no-littering
 	url = https://github.com/emacscollective/no-littering
-	ignore = untracked
-[submodule "ob-mermaid"]
-	path = lib/ob-mermaid
-	url = https://github.com/arnm/ob-mermaid
 	ignore = untracked
 [submodule "olivetti"]
 	path = lib/olivetti

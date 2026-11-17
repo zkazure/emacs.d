@@ -71,7 +71,6 @@
 (require 'init-matlab)
 (require 'init-csv)
 (require 'init-yaml)
-(require 'init-mermaid)
 (require 'init-sql)
 (require 'init-dot)
 

@@ -202,7 +202,6 @@
       (java . t)
       (scheme . t)
       (sqlite . t)
-      (mermaid . t)
       (dot . t)
       ))))
 (with-eval-after-load 'org-src
