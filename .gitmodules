@@ -49,10 +49,6 @@
 	path = lib/breadcrumb
 	url = https://git.savannah.gnu.org/git/emacs/elpa.git
 	ignore = untracked
-[submodule "bui"]
-	path = lib/bui
-	url = https://github.com/alezost/bui.el
-	ignore = untracked
 [submodule "cape"]
 	path = lib/cape
 	url = https://github.com/minad/cape
@@ -112,14 +108,6 @@
 [submodule "dash"]
 	path = lib/dash
 	url = https://github.com/magnars/dash.el
-	ignore = untracked
-[submodule "deferred"]
-	path = lib/deferred
-	url = https://github.com/kiwanami/emacs-deferred
-	ignore = untracked
-[submodule "deflate"]
-	path = lib/deflate
-	url = https://github.com/skuro/deflate
 	ignore = untracked
 [submodule "diff-hl"]
 	path = lib/diff-hl
@@ -369,10 +357,6 @@
 	path = lib/parsebib
 	url = https://github.com/joostkremers/parsebib
 	ignore = untracked
-[submodule "parseclj"]
-	path = lib/parseclj
-	url = https://github.com/clojure-emacs/parseclj
-	ignore = untracked
 [submodule "pdd"]
 	path = lib/pdd
 	url = https://github.com/lorniu/pdd.el
@@ -404,10 +388,6 @@
 [submodule "rainbow-delimiters"]
 	path = lib/rainbow-delimiters
 	url = https://github.com/Fanael/rainbow-delimiters
-	ignore = untracked
-[submodule "request"]
-	path = lib/request
-	url = https://github.com/tkf/emacs-request
 	ignore = untracked
 [submodule "rime"]
 	path = lib/rime
@@ -462,10 +442,6 @@
 [submodule "treemacs-nerd-icons"]
 	path = lib/treemacs-nerd-icons
 	url = https://github.com/rainstormstudio/treemacs-nerd-icons
-[submodule "treepy"]
-	path = lib/treepy
-	url = https://github.com/volrath/treepy.el.git
-	ignore = untracked
 [submodule "ts"]
 	path = lib/ts
 	url = https://github.com/alphapapa/ts.el
