@@ -21,7 +21,7 @@
 ;; :stream t                           ;for streaming responses
 ;; :key "your-api-key")               ;can be a function that returns the key
 ;; OPTIONAL configuration
-(setq gptel-model   'deepseek-v4-flash
+(setq gptel-model   'deepseek-flash
       gptel-backend (gptel-make-deepseek "DeepSeek"
                       :stream t
                       :key (lambda ()
