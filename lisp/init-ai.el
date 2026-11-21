@@ -75,14 +75,4 @@
 ;; (add-hook 'gptel-post-stream-hook 'gptel-auto-scroll)
 (add-hook 'gptel-post-response-functions 'gptel-end-of-response)
 
-
-
-(require 'dsh-emacs)
-(setq dsh-emacs-default-model "deepseek-flash"
-      dsh-emacs-show-reasoning t
-      dsh-emacs-show-tool-calls nil)
-(global-set-key (kbd "C-c o D") #'dsh-emacs)
-
-
-
 (provide 'init-ai)
