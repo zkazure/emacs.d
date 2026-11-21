@@ -25,13 +25,14 @@
       gptel-backend (gptel-make-deepseek "DeepSeek"
                       :stream t
                       :key (lambda ()
-                             (let* ((results (auth-source-search :host "api.deepseek.com" :user "apikey"))
-                                    (first-match (car results))
-                                    (secret-value (plist-get first-match :secret))
-                                    (actual-key (if (functionp secret-value)
-                                                    (funcall secret-value)
-                                                  secret-value)))
-                               actual-key))))
+                             ;; Key comes from the environment only.  The
+                             ;; second branch keeps a key typed at gptel's
+                             ;; prompt usable instead of ignoring it.
+                             (or (let ((env (getenv "DEEPSEEK_API_KEY")))
+                                   (and (stringp env)
+                                        (not (string-empty-p env))
+                                        env))
+                                 (and (stringp gptel-api-key) gptel-api-key)))))
 ;; ;; FOR OpenAI chatgpt
 ;; (setq gptel-model 'gpt-5.6-luna
 ;;       gptel-backend (gptel-make-openai-oauth "OpenAI-sub"))
