@@ -32,11 +32,12 @@
 (vertico-indexed-mode)
 
 
+(require 'vertico-child-frame)
 (setq vertico-multiform-commands
       `((,(rx string-start
               (or "consult-" "xref-"))
          buffer)
-        (t)))
+        (t child-frame)))
 (vertico-multiform-mode 1)
 
 

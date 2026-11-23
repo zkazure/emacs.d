@@ -462,6 +462,9 @@
 	path = lib/vertico
 	url = https://github.com/minad/vertico
 	ignore = untracked
+[submodule "vertico-child-frame"]
+	path = lib/vertico-child-frame
+	url = https://github.com/zkazure/vertico-child-frame.git
 [submodule "visual-fill-column"]
 	path = lib/visual-fill-column
 	url = https://codeberg.org/joostkremers/visual-fill-column
