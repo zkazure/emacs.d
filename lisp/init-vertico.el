@@ -31,14 +31,12 @@
 
 (vertico-indexed-mode)
 
-(require 'vertico-buffer-frame)
-(setq vertico-buffer-frame-auto-width t
-      vertico-buffer-frame-consult-preview nil)
+
 (setq vertico-multiform-commands
       `((,(rx string-start
               (or "consult-" "xref-"))
          buffer)
-        (t buffer-frame-local)))
+        (t)))
 (vertico-multiform-mode 1)
 
 
