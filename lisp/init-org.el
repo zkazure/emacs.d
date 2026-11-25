@@ -202,7 +202,7 @@
       (java . t)
       (scheme . t)
       (sqlite . t)
-      (dot . t)
+      (mermaid . t)
       ))))
 (with-eval-after-load 'org-src
   ;; 强制将 typescript 标识符指回传统模式，不经过 remap

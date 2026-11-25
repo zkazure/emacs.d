@@ -72,7 +72,7 @@
 (require 'init-csv)
 (require 'init-yaml)
 (require 'init-sql)
-(require 'init-dot)
+(require 'init-mermaid)
 
 (require 'init-misc)
 

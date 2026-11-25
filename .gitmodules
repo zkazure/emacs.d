@@ -192,9 +192,6 @@
 	path = lib/gptel-magit
 	url = https://github.com/ragnard/gptel-magit
 	ignore = untracked
-[submodule "graphviz-dot-mode"]
-	path = lib/graphviz-dot-mode
-	url = https://github.com/ppareit/graphviz-dot-mode
 [submodule "gt"]
 	path = lib/gt
 	url = https://github.com/lorniu/gt.el
@@ -275,6 +272,9 @@
 	path = lib/mcp
 	url = https://github.com/lizqwerscott/mcp.el
 	ignore = untracked
+[submodule "mermaid-mode"]
+	path = lib/mermaid-mode
+	url = https://github.com/abrochard/mermaid-mode
 [submodule "move-text"]
 	path = lib/move-text
 	url = https://github.com/emacsfodder/move-text
@@ -303,6 +303,9 @@
 	path = lib/no-littering
 	url = https://github.com/emacscollective/no-littering
 	ignore = untracked
+[submodule "ob-mermaid"]
+	path = lib/ob-mermaid
+	url = https://github.com/arnm/ob-mermaid
 [submodule "olivetti"]
 	path = lib/olivetti
 	url = https://github.com/rnkn/olivetti
@@ -361,6 +364,9 @@
 	path = lib/pdd
 	url = https://github.com/lorniu/pdd.el
 	ignore = untracked
+[submodule "pele"]
+	path = lib/pele
+	url = https://github.com/LuciusChen/pele.el.git
 [submodule "pfuture"]
 	path = lib/pfuture
 	url = https://github.com/Alexander-Miller/pfuture
