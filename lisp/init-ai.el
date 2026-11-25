@@ -42,7 +42,7 @@
 ;; (setq gptel-model 'gpt-5.2
 ;;       gptel-backend (gptel-make-gh-copilot "Copilot"))
 
-(setq-default gptel-default-mode 'markdown-mode)
+(setq-default gptel-default-mode 'org-mode)
 
 (global-set-key (kbd "C-c g g") 'gptel)
 (global-set-key (kbd "C-c g s") 'gptel-send)
