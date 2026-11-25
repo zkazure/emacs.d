@@ -36,10 +36,14 @@
   (corfu-popupinfo-mode)
   (corfu-indexed-mode))
 
+(define-key corfu-map (kbd "RET") nil)
+(define-key corfu-map (kbd "C-<tab>") #'corfu-insert)
 (dotimes (i 10)
   (define-key corfu-map
               (kbd (format "M-%s" i))
-              (kbd (format "C-%s RET" i))))
+              (kbd (format "C-%s C-<tab>" i))))
+
+
 
 ;; nerd-icon for corfu
 
