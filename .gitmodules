@@ -364,9 +364,6 @@
 	path = lib/pdd
 	url = https://github.com/lorniu/pdd.el
 	ignore = untracked
-[submodule "pele"]
-	path = lib/pele
-	url = https://github.com/LuciusChen/pele.el.git
 [submodule "pfuture"]
 	path = lib/pfuture
 	url = https://github.com/Alexander-Miller/pfuture
