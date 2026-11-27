@@ -161,10 +161,6 @@
 	path = lib/f
 	url = https://github.com/rejeep/f.el
 	ignore = untracked
-[submodule "gcmh"]
-	path = lib/gcmh
-	url = https://gitlab.com/koral/gcmh
-	ignore = untracked
 [submodule "ghostel"]
 	path = lib/ghostel
 	url = https://github.com/dakra/ghostel.git

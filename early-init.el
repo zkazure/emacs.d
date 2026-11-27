@@ -22,7 +22,11 @@
 ;; versions, and native compilation is an explicit build step when wanted.
 (setq native-comp-jit-compilation nil)
 
-(setq gc-cons-percentage 0.6)
+(unless (fboundp 'igc-info)
+  (setq gc-cons-threshold (* 128 1024 1024)
+        gc-cons-percentage 0.6))
+(unless (fboundp 'igc-info)
+)
 
 (setq package-enable-at-startup nil)
 

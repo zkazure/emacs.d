@@ -19,12 +19,6 @@
   (setq-local show-trailing-whitespace t))
 (add-hook 'prog-mode-hook #'zkazure/show-trailing-whitespace)
 
-;; Adjust garbage collection threshold for early startup (see use of gcmh below)
-(setq gc-cons-threshold (* 128 1024 1024))
-
-(require 'gcmh)
-(setq gcmh-high-cons-threshold (* 128 1024 1024))
-(gcmh-mode)
 
 ;; Process performance tuning
 (setq read-process-output-max (* 4 1024 1024))
