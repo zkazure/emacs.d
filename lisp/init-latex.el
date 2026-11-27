@@ -29,7 +29,9 @@
 (add-hook 'latex-mode-hook 'turn-on-cdlatex)
 
 (with-eval-after-load 'cdlatex
-  (add-to-list 'cdlatex-math-modify-alist '(?B "\\mathbb" nil t nil nil)))
+  (add-to-list 'cdlatex-math-modify-alist '(?B "\\mathbb" nil t nil nil))
+  (add-to-list 'cdlatex-math-modify-alist '(?O "\\mathop" nil t nil nil))
+  (cdlatex-compute-tables))
 
 (defun my/yas-try-expanding-auto-snippets ()
   (when (and (boundp 'yas-minor-mode)
