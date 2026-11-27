@@ -22,28 +22,39 @@
 (defun my/c-indent ()
   (my/set-indent 4)
   ;; c-mode / c++-mode / java-mode
-  (setq-local c-basic-offset 4)
-  ;; c-ts-mode / c++-ts-mode
-  (setq-local c-ts-mode-indent-offset 4))
+  (setq-local c-basic-offset 4))
 
 (my/add-hooks
  '(c-mode-hook
    c++-mode-hook
-   c-ts-mode-hook
-   c++-ts-mode-hook
    java-mode-hook)
  #'my/c-indent)
+
+(defun my/c-ts-indent ()
+  (my/set-indent 4)
+  (if (boundp 'c-ts-indent-offset)
+      (setq-local c-ts-indent-offset 4)
+    (setq-local c-ts-mode-indent-offset 4)))
+
+(my/add-hooks
+ '(c-ts-mode-hook
+   c++-ts-mode-hook)
+ #'my/c-ts-indent)
 
 ;;; Go
 
 (defun my/go-indent ()
-  (my/set-indent 4)
-  (setq-local go-ts-mode-indent-offset 4))
+  (my/set-indent 4))
 
-(my/add-hooks
- '(go-mode-hook
-   go-ts-mode-hook)
- #'my/go-indent)
+(defun my/go-ts-indent ()
+  (my/set-indent 4)
+  (if (boundp 'go-ts-indent-offset)
+      (setq-local go-ts-indent-offset 4)
+    (setq-local go-ts-mode-indent-offset 4)))
+
+(add-hook 'go-mode-hook #'my/go-indent)
+(add-hook 'go-ts-mode-hook #'my/go-ts-indent)
+
 
 ;;; JavaScript / TypeScript
 
