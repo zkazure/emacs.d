@@ -2,6 +2,9 @@
 
 (setq window-combination-resize t)
 
+(global-set-key (kbd "C-x w r h") #'window-layout-rotate-anticlockwise)
+(global-set-key (kbd "C-x w r l") #'window-layout-rotate-clockwise)
+
 (winner-mode 1)
 (global-set-key (kbd "C-c w") 'winner-undo)
 
