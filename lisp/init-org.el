@@ -3,6 +3,7 @@
 ;;; Org is provided by this Emacs release.
 (add-to-list 'load-path (expand-file-name "lib/org-mode/lisp" user-emacs-directory))
 (require 'org)
+(require 'init-org-cjk-emphasis)
 
 (with-eval-after-load 'ox
   (require 'ox-pandoc)
