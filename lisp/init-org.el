@@ -690,6 +690,38 @@
 (with-eval-after-load 'ox
   (require 'ox-beamer))
 (setq org-latex-listings 'minted)
+(define-key org-beamer-mode-map (kbd "<f7>") #'org-beamer-export-to-pdf)
+(with-eval-after-load 'ox-beamer
+  (setq org-latex-text-markup-alist
+        '((bold . "\\textbf{%s}")
+          (code . protectedtexttt)
+          (italic . "\\emph{%s}")
+          (strike-through . "\\sout{%s}")
+          (underline . "\\uline{%s}")
+          (verbatim . protectedtexttt)))
+
+  ;; 1. 让 Beamer 的 *bold* 直接使用标准 LaTeX 的 \textbf{...}
+  (defalias 'org-beamer-bold #'org-latex-bold)
+
+  ;; 2. 让 =verbatim= 先做安全字符转义（保留 {} _ %），再套上红色高亮 \alert
+  (defun org-latex-verbatim (verbatim _contents _info)
+    (format "\\alert{%s}"
+            (substring (org-latex--protect-texttt (org-element-property :value verbatim)) 8 -1)))
+
+
+  ;; 3. 让 ~code~ 使用默认颜色
+  (defun org-latex-code (code _contents _info)
+    (format "\\textcolor[HTML]{005F5F}{%s}"
+            (org-latex--protect-texttt (org-element-property :value code)))))
+
+(with-eval-after-load 'ox-beamer
+
+
+  ;; 1. *bold* -> 标准加粗 \textbf{...}
+  (defalias 'org-beamer-bold #'org-latex-bold)
+
+  ;; 2. ~code~ -> 自动使用 Emacs 里 org-code 的前景色 + 等宽字体
+)
 
 
 
