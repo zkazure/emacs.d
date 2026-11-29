@@ -525,3 +525,6 @@
 	path = lib/yasnippet
 	url = https://github.com/joaotavora/yasnippet
 	ignore = untracked
+[submodule "emureader"]
+	path = lib/emureader
+	url = https://codeberg.org/MonadicSheep/emureader

@@ -133,6 +133,7 @@
 (setq keyfreq-folder "~/.emacs.d/lib/keyfreq/")
 
 
+(require 'emureader)
 (require 'package-lint)
 
 (provide 'init-misc)
