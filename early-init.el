@@ -1,5 +1,8 @@
 ;;; early-init.el --- earliest birds               -*- lexical-binding: t -*-
 
+(setenv "LD_PRELOAD" nil)
+(setenv "MALLOC_CONF" nil)
+
 (when initial-window-system
   (load (expand-file-name "early-init-gui.el" user-emacs-directory)
         nil 'nomessage))
