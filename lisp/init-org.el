@@ -789,4 +789,69 @@ unwanted space when exporting org-mode to html."
            (message "已导出: %s" filename))))
      "+EXPORT_FILE_NAME<>\"\"")))
 
+(defun my/org-delete-attachment-link-and-file ()
+  "删除光标处的 `attachment:' 链接及其对应的附件文件，并同步附件状态。"
+  (interactive)
+  (let* ((el (org-element-lineage (org-element-context) '(link) t))
+         (link-type (and el (org-element-property :type el)))
+         (raw-path (and el (org-element-property :path el))))
+    (unless (and el (string= link-type "attachment"))
+      (user-error "光标处不是 attachment 链接"))
+    (require 'org-attach)
+    (let* ((attach-dir (org-attach-dir))
+           (file-path (and attach-dir (expand-file-name raw-path attach-dir)))
+           (beg (org-element-property :begin el))
+           (end (- (org-element-property :end el)
+                   (or (org-element-property :post-blank el) 0)))
+           (delete-link
+            (lambda (b e)
+              (delete-region b e)
+              (when (save-excursion
+                      (beginning-of-line)
+                      (looking-at-p "^[ \t]*$"))
+                (delete-region (line-beginning-position)
+                               (min (point-max) (1+ (line-end-position))))))))
+      (cond
+       ((and file-path (file-directory-p file-path))
+        (user-error "目标是目录，已取消删除：%s" file-path))
+       ((and file-path (file-exists-p file-path))
+        (when (y-or-n-p (format "删除链接及附件 %s? " raw-path))
+          (delete-file file-path t)
+          (funcall delete-link beg end)
+          (org-attach-sync)
+          (message "已删除链接及附件：%s" raw-path)))
+       (t
+        (when (y-or-n-p (format "附件文件已不存在 (%s)，仅删除链接? " raw-path))
+          (funcall delete-link beg end)
+          (org-attach-sync)
+          (message "已删除失效链接：%s" raw-path)))))))
+(define-key org-mode-map (kbd "C-c y d") #'my/org-delete-attachment-link-and-file)
+
+
+(defun my/org-yank-media ()
+  "在 org-mode 中调用 `yank-media' 粘贴图片，自动去掉链接描述并刷新预览。"
+  (interactive)
+  (unless (derived-mode-p 'org-mode)
+    (user-error "请在 org-mode 中使用"))
+  (let ((beg (copy-marker (point))))
+    (unwind-protect
+        (progn
+          (call-interactively #'yank-media)
+          (when (< beg (point))
+            (save-excursion
+              (save-restriction
+                (narrow-to-region beg (point))
+                (goto-char (point-min))
+                (let ((case-fold-search t))
+                  (while (re-search-forward
+                          "\\[\\[\\(\\(?:file\\|attachment\\):[^]]+\\.\\(?:png\\|jpe?g\\
+                              |gif\\|webp\\|svg\\|bmp\\|tiff?\\)\\)\\]\\[[^]]+\\]\\]"
+                          nil t)
+                    (replace-match "[[\\1]]" t)))))))
+      (set-marker beg nil))))
+(define-key org-mode-map (kbd "C-c y i") #'my/org-yank-media)
+(define-key org-mode-map (kbd "C-c y y") #'yank-media)
+
+
+
 (provide 'init-org)
