@@ -4,7 +4,7 @@
 (add-to-list 'completion-at-point-functions #'cape-file)
 
 (require 'orderless)
-(setq orderless-component-separator #'orderless-escapable-split-on-space
+(setq orderless-component-separator #'orderless-escapable-split
       completion-styles '(orderless basic)
       completion-category-defaults nil
       completion-category-overrides nil
