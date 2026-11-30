@@ -675,16 +675,19 @@
 ;;       (plist-put org-format-latex-options :scale 0.8))
 ;; Org 公式预览使用 XeLaTeX，以支持中文
 (setq org-latex-compiler "xelatex")
-(setq org-preview-latex-default-process 'xelatex
-      org-format-latex-header
-      (concat org-format-latex-header
-              "\n\\usepackage{xeCJK}"
-              "\n\\setCJKmainfont{Noto Serif CJK SC}"))
-(setq org-latex-preview-process-precompile nil)
-(setq org-latex-preview-process-default 'dvisvgm)
+(add-to-list 'org-latex-packages-alist '("" "amssymb" t))
+
+(with-eval-after-load 'org-latex-preview
+  (setq org-latex-preview-preamble
+        (concat org-latex-preview-preamble
+                "\n\\usepackage{xeCJK}"
+                "\n\\setCJKmainfont{Noto Serif CJK SC}"))
+  (setq org-latex-preview-process-precompile nil
+        org-latex-preview-process-default 'dvisvgm
+        org-latex-preview-mode-display-live t))
+
 (add-hook 'org-mode-hook #'org-latex-preview-mode)
-(setq org-latex-preview-mode-display-live t
-      org-startup-with-latex-preview t)
+(setq org-startup-with-latex-preview t)
 
 
 ;;; ox-beamer
