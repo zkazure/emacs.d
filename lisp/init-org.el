@@ -2,20 +2,26 @@
 
 ;;; Org is provided by this Emacs release.
 (add-to-list 'load-path (expand-file-name "lib/org-mode/lisp" user-emacs-directory))
-(require 'org)
-(require 'init-org-cjk-emphasis)
+
+(with-eval-after-load 'org
+  (require 'init-org-cjk-emphasis)
+  (define-key org-mode-map (kbd "C-,") nil)
+  (define-key org-mode-map (kbd "M-m") #'kazure/org-special-beginning-of-line)
+  (define-key org-mode-map (kbd "C-c n n") #'org-id-get-create)
+  (define-key org-mode-map (kbd "C-c b e") #'my/org-roam-export-hugo-if-blog)
+  (define-key org-mode-map (kbd "C-c b p") #'my/blog-publish))
 
 (with-eval-after-load 'ox
   (require 'ox-pandoc)
-  (require 'ox-gfm))
-
-(define-key org-mode-map (kbd "C-,") nil)
+  (require 'ox-gfm)
+  (require 'ox-beamer)
+  (require 'org-roam-export)
+  (require 'ox-hugo))
 
 (defun kazure/org-special-beginning-of-line ()
   (interactive)
   (let ((org-special-ctrl-a t))
     (org-beginning-of-line)))
-(define-key org-mode-map (kbd "M-m") #'kazure/org-special-beginning-of-line)
 
 (setq org-directory (expand-file-name "~/Documents/roam/"))
 (setq org-main-directory (expand-file-name "main/" org-directory))
@@ -77,7 +83,6 @@
         ("z" . "src zig")
         ))
 
-(require 'org-appear)
 (setq org-hide-emphasis-markers nil
       org-appear-autolinks t
       org-appear-autosubmarkers t
@@ -109,53 +114,53 @@
       ;; org-agenda-compact-blocks nil
       )
 
-(customize-set-variable 'org-agenda-time-grid
-                        '((today require-timed remove-match)
-                          (0700 1200 2400)
-                          ":  " "┈┈┈┈┈┈┈┈┈┈┈┈┈"))
-(customize-set-variable 'org-agenda-current-time-string "ᐊ┈┈┈┈┈┈┈┈ now")
-
-(require 'org-super-agenda)
-(org-super-agenda-mode 1)
-(add-to-list
- 'org-agenda-custom-commands
- '("d" "Daily Action"
-   (
-    (agenda ""
-            ((org-agenda-overriding-header
-              (concat "TODAY (W" (format-time-string "%V") ")"))
-             (org-agenda-span 'day)
-             (org-agenda-show-log t)
-             (org-agenda-log-mode-items '(clock))
-             ))
-    (agenda ""
-            ((org-agenda-overriding-header
-              (concat "FOLLOWING DAYS (W" (format-time-string "%V") ")"))
-             (org-agenda-span 6)
-             (org-agenda-start-day "+1d")
-             (org-agenda-start-on-weekday nil)))
-    (alltodo ""
-             ((org-agenda-overriding-header "ALL TODO ITEMS")
-              (org-super-agenda-groups
-               '(
-                 (:name "Today"
-                        :file-path "/Today.org")
-                 (:name "Projects"
-                        :file-path "/Projects.org")
-                 (:name "Agenda"
-                        :file-path "/Agenda.org")
-                 (:name "Planning"
-                        :file-path "/Planning.org")
-                 (:name "Inbox"
-                        :file-path "/Inbox.org")
-                 (:auto-category t)
-                 ))
-              (org-agenda-sorting-strategy
-               '(todo-state-up category-keep))
-              (org-agenda-prefix-format '((todo . "%e %i %b %l %t %s")))
-              (org-agenda-show-inherited-tags nil)
-              ))
-    )))
+(with-eval-after-load 'org-agenda
+  (customize-set-variable 'org-agenda-time-grid
+                          '((today require-timed remove-match)
+                            (0700 1200 2400)
+                            ":  " "┈┈┈┈┈┈┈┈┈┈┈┈┈"))
+  (customize-set-variable 'org-agenda-current-time-string "ᐊ┈┈┈┈┈┈┈┈ now")
+  (require 'org-super-agenda)
+  (org-super-agenda-mode 1)
+  (add-to-list
+   'org-agenda-custom-commands
+   '("d" "Daily Action"
+     (
+      (agenda ""
+              ((org-agenda-overriding-header
+                (concat "TODAY (W" (format-time-string "%V") ")"))
+               (org-agenda-span 'day)
+               (org-agenda-show-log t)
+               (org-agenda-log-mode-items '(clock))
+               ))
+      (agenda ""
+              ((org-agenda-overriding-header
+                (concat "FOLLOWING DAYS (W" (format-time-string "%V") ")"))
+               (org-agenda-span 6)
+               (org-agenda-start-day "+1d")
+               (org-agenda-start-on-weekday nil)))
+      (alltodo ""
+               ((org-agenda-overriding-header "ALL TODO ITEMS")
+                (org-super-agenda-groups
+                 '(
+                   (:name "Today"
+                          :file-path "/Today.org")
+                   (:name "Projects"
+                          :file-path "/Projects.org")
+                   (:name "Agenda"
+                          :file-path "/Agenda.org")
+                   (:name "Planning"
+                          :file-path "/Planning.org")
+                   (:name "Inbox"
+                          :file-path "/Inbox.org")
+                   (:auto-category t)
+                   ))
+                (org-agenda-sorting-strategy
+                 '(todo-state-up category-keep))
+                (org-agenda-prefix-format '((todo . "%e %i %b %l %t %s")))
+                (org-agenda-show-inherited-tags nil)
+                ))
+      ))))
 
 ;;; Capture
 (define-key global-map (kbd "C-c n c") 'org-capture)
@@ -182,7 +187,9 @@
         ))
 
 ;;; Babel
-(with-eval-after-load 'org
+(defun my/org-babel-lazy-load-languages (&rest _)
+  "Load configured Org Babel languages on first src-block execution."
+  (advice-remove 'org-babel-execute-src-block #'my/org-babel-lazy-load-languages)
   (org-babel-do-load-languages
    'org-babel-load-languages
    (seq-filter
@@ -199,6 +206,9 @@
       (sqlite . t)
       (mermaid . t)
       ))))
+
+(with-eval-after-load 'org
+  (advice-add 'org-babel-execute-src-block :before #'my/org-babel-lazy-load-languages))
 (with-eval-after-load 'org-src
   ;; 强制将 typescript 标识符指回传统模式，不经过 remap
   (setf (alist-get "cpp" org-src-lang-modes nil nil 'equal) 'c++))
@@ -222,16 +232,14 @@
 (setq org-roam-directory org-directory)
 (setq org-roam-main-directory org-main-directory)
 
-(require 'org-roam)
-(let ((extensions (expand-file-name "extensions/"
-                                    (file-name-directory (locate-library "org-roam")))))
+(let ((extensions (expand-file-name "lib/org-roam/extensions" user-emacs-directory)))
   (when (file-directory-p extensions)
     (add-to-list 'load-path extensions)))
-;; (require 'org-roam-dailies)
-(require 'org-roam-export)
-(require 'org-roam-graph)
-(require 'org-roam-overlay)
-(require 'org-roam-protocol)
+
+(autoload 'org-roam-buffer-toggle "org-roam" nil t)
+(autoload 'org-roam-graph "org-roam-graph" nil t)
+(autoload 'org-roam-tag-add "org-roam" nil t)
+(autoload 'org-roam-alias-add "org-roam" nil t)
 
 (setq org-roam-db-gc-threshold most-positive-fixnum)
 (setq org-roam-complete-everywhere t)
@@ -244,78 +252,96 @@
 ;; (define-key global-map (kbd "C-c n c") 'org-roam-capture)
 ;; (define-key global-map (kbd "C-c n d") 'org-roam-dailies-map)
 ;; (define-key global-map (kbd "C-c n j") 'org-roam-dailies-capture-today)
-(define-key org-mode-map (kbd "C-c n n") 'org-id-get-create)
 (define-key global-map (kbd "C-c n r") 'org-roam-node-random)
 (define-key global-map (kbd "C-c n a") 'org-roam-alias-add)
 
-(org-roam-db-autosync-mode 1)
-
-(cl-defmethod org-roam-node-type ((node org-roam-node))
-  "Return the TYPE of NODE."
-  (condition-case nil
-      (file-name-nondirectory
-       (directory-file-name
-        (file-name-directory
-         (file-relative-name (org-roam-node-file node) org-roam-directory))))
-    (error "")))
-
-(setq org-roam-node-display-template
-      (concat "${type:15} ${title:*} " (propertize "${tags:20}" 'face 'org-tag)))
+(defun my/org-roam-load-if-roam-buffer ()
+  "Load `org-roam' when visiting a note under `org-roam-directory'."
+  (when (vulpea-buffer-p)
+    (require 'org-roam)))
+(add-hook 'org-mode-hook #'my/org-roam-load-if-roam-buffer)
 
 (defun jethro/tag-new-node-as-draft ()
   (org-roam-tag-add '("draft")))
-(add-hook 'org-roam-capture-new-node-hook #'jethro/tag-new-node-as-draft)
 
-(setq org-roam-capture-templates
-      '(
-        ;; ("g" "Game" plain "%?"
-        ;;  :if-new (file+head "game/%<%Y%m%d%H%M%S>-${title}.org"
-        ;;                     "#+title: ${title}\n#+filetags:\n")`
-	    ;;  :immediate-finish t
-	    ;;  :unnarrowed t)
-        ("m" "Main" plain  "%?"
-         :if-new
-         (file+head "main/${title}.org"
-                    "#+TITLE: ${title}\n#+CREATED: %U\n#+FILETAGS: \n* Main\n")
-         :immediate-finish t
-         :unnarrowed t)
-        ("c" "Coding" plain "%?"
-         :if-new
-         (file+head "coding/${title}.org"
-                    "#+TITLE: ${title}\n#+CREATED: %U\n#+FILETAGS: \n* Main\n")
-         :immediate-finish t
-         :unnarrowed t)
-        ("i" "Idea" plain "%?"
-         :if-new
-         (file+head "idea/${title}.org"
-                    "#+TITLE: ${title}\n#+CREATED: %U\n#+FILETAGS: \n* Main\n")
-         :immediate-finish t
-         :unnarrowed t)
-        ("R" "Reading" plain "%?"
-         :if-new
-         (file+head "reading/${title}.org"
-                    "#+TITLE: ${title}\n#+CREATED: %U\n#+FILETAGS: \n* Main\n")
-         :immediate-finish t
-         :unnarrowed t)
-        ("w" "Web" plain "%?"
-         :if-new
-         (file+head "web/${title}.org"
-                    "#+TITLE: ${title}\n#+CREATED: %U\n#+FILETAGS: \n* Main\n")
-         :immediate-finish t
-         :unnarrowed t)
-        ("s" "Stem" plain "%?"
-         :if-new
-         (file+head "stem/${title}.org"
-                    "#+TITLE: ${title}\n#+CREATED: %U\n#+FILETAGS: \n* Main\n")
-         :immediate-finish t
-         :unnarrowed t)
-        ("M" "Misc" plain "%?"
-         :if-new
-         (file+head "misc/${title}.org"
-                    "#+TITLE: ${title}\n#+CREATED: %U\n* Main\n")
-         :immediate-finish t
-         :unnarrowed t)
-        ))
+(with-eval-after-load 'org-roam
+  ;; (require 'org-roam-dailies)
+  (require 'org-roam-graph)
+  (require 'org-roam-overlay)
+  (require 'org-roam-protocol)
+
+  (org-roam-db-autosync-mode 1)
+
+  (cl-defmethod org-roam-node-type ((node org-roam-node))
+    "Return the TYPE of NODE."
+    (condition-case nil
+        (file-name-nondirectory
+         (directory-file-name
+          (file-name-directory
+           (file-relative-name (org-roam-node-file node) org-roam-directory))))
+      (error "")))
+
+  (setq org-roam-node-display-template
+        (concat "${type:15} ${title:*} " (propertize "${tags:20}" 'face 'org-tag)))
+
+  (add-hook 'org-roam-capture-new-node-hook #'jethro/tag-new-node-as-draft)
+
+  (setq org-roam-capture-templates
+        '(
+          ;; ("g" "Game" plain "%?"
+          ;;  :if-new (file+head "game/%<%Y%m%d%H%M%S>-${title}.org"
+          ;;                     "#+title: ${title}\n#+filetags:\n")`
+          ;;  :immediate-finish t
+          ;;  :unnarrowed t)
+          ("m" "Main" plain  "%?"
+           :if-new
+           (file+head "main/${title}.org"
+                      "#+TITLE: ${title}\n#+CREATED: %U\n#+FILETAGS: \n* Main\n")
+           :immediate-finish t
+           :unnarrowed t)
+          ("c" "Coding" plain "%?"
+           :if-new
+           (file+head "coding/${title}.org"
+                      "#+TITLE: ${title}\n#+CREATED: %U\n#+FILETAGS: \n* Main\n")
+           :immediate-finish t
+           :unnarrowed t)
+          ("i" "Idea" plain "%?"
+           :if-new
+           (file+head "idea/${title}.org"
+                      "#+TITLE: ${title}\n#+CREATED: %U\n#+FILETAGS: \n* Main\n")
+           :immediate-finish t
+           :unnarrowed t)
+          ("R" "Reading" plain "%?"
+           :if-new
+           (file+head "reading/${title}.org"
+                      "#+TITLE: ${title}\n#+CREATED: %U\n#+FILETAGS: \n* Main\n")
+           :immediate-finish t
+           :unnarrowed t)
+          ("w" "Web" plain "%?"
+           :if-new
+           (file+head "web/${title}.org"
+                      "#+TITLE: ${title}\n#+CREATED: %U\n#+FILETAGS: \n* Main\n")
+           :immediate-finish t
+           :unnarrowed t)
+          ("s" "Stem" plain "%?"
+           :if-new
+           (file+head "stem/${title}.org"
+                      "#+TITLE: ${title}\n#+CREATED: %U\n#+FILETAGS: \n* Main\n")
+           :immediate-finish t
+           :unnarrowed t)
+          ("M" "Misc" plain "%?"
+           :if-new
+           (file+head "misc/${title}.org"
+                      "#+TITLE: ${title}\n#+CREATED: %U\n* Main\n")
+           :immediate-finish t
+           :unnarrowed t)
+          ("r" "reference" plain "%?"
+           :target
+           (file+head
+            "reference/${citar-citekey}.org"
+            "#+TITLE: ${note-title}\n#+CREATED: %U\n#+FILETAGS:\n\n* Motivation\n* Method\n* Evaluation\n* Limitation\n* Epilogue\n\n")
+           :unnarrowed t)
+          )))
 
 ;; (setq org-roam-dailies-capture-templates
 ;;       '(("d" "default" entry "* %<%I:%M %p>: %?"
@@ -363,7 +389,8 @@
         (file-name-directory buffer-file-name))))
 
 (defun vulpea-todo-files ()
-  "Return a list of note files containing 'todo' tag." ;
+  "Return a list of note files containing 'todo' tag."
+  (require 'org-roam)
   (seq-uniq
    (seq-map
     #'car
@@ -475,20 +502,13 @@
 
 ;;; Org-roam-ui
 
-(require 'org-roam-ui)
-
-(require 'websocket)
-
 (setq org-roam-ui-open-on-start nil
       org-roam-ui-sync-theme nil
       org-roam-ui-update-on-save t
       org-roam-ui-follow t)
 
-(provide 'init-org-roam-ui)
-
 ;;; Ebib
 
-(require 'ebib)
 (global-set-key (kbd "C-c o e") 'ebib)
 ;; citekey formula: auth.lower + year + shorttitle(2,2).lower
 (setq ebib-bibtex-dialect 'biblatex
@@ -500,9 +520,6 @@
 
 ;;; Citar
 
-(require 'citar)
-
-(require 'nerd-icons)
 ;; basic
 (setq citar-bibliography
       (list (expand-file-name "references.bib" org-directory)))
@@ -513,9 +530,6 @@
 (add-hook 'LaTeX-mode-hook #'citar-capf-setup)
 (add-hook 'org-mode-hook #'citar-capf-setup)
 
-;; embark
-(citar-embark-mode 1)
-
 ;; org-cite
 (setq org-cite-global-bibliography citar-bibliography
       org-cite-insert-processor 'citar
@@ -523,54 +537,66 @@
       org-cite-activate-processor 'citar
       citar-bibliography org-cite-global-bibliography)
 
-;; templates
-(setq citar-templates
-      '((main . "${author editor:30%sn}     ${date year issued:4}     ${title:48}")
-        (suffix . "          ${=key= id:15}    ${=type=:12}    ${tags keywords:*}")
-        (preview . "${author editor:%etal} (${year issued date}) ${title}, ${journal journaltitle publisher container-title collection-title}.\n")
-        (note . "Notes on ${author editor:%etal}, ${title}")))
+(with-eval-after-load 'citar
+  (require 'nerd-icons)
 
-;; indicators
-(defvar citar-indicator-notes-icons
-  (citar-indicator-create
-   :symbol (nerd-icons-mdicon
-            "nf-md-notebook"
-            :face 'nerd-icons-blue
-            :v-adjust -0.3)
-   :function #'citar-has-notes
-   :padding "  "
-   :tag "has:notes"))
+  ;; embark
+  (citar-embark-mode 1)
 
-(defvar citar-indicator-links-icons
-  (citar-indicator-create
-   :symbol (nerd-icons-octicon
-            "nf-oct-link"
-            :face 'nerd-icons-orange
-            :v-adjust -0.1)
-   :function #'citar-has-links
-   :padding "  "
-   :tag "has:links"))
+  ;; templates
+  (setq citar-templates
+        '((main . "${author editor:30%sn}     ${date year issued:4}     ${title:48}")
+          (suffix . "          ${=key= id:15}    ${=type=:12}    ${tags keywords:*}")
+          (preview . "${author editor:%etal} (${year issued date}) ${title}, ${journal journaltitle publisher container-title collection-title}.\n")
+          (note . "Notes on ${author editor:%etal}, ${title}")))
 
-(defvar citar-indicator-files-icons
-  (citar-indicator-create
-   :symbol (nerd-icons-faicon
-            "nf-fa-file"
-            :face 'nerd-icons-green
-            :v-adjust -0.1)
-   :function #'citar-has-files
-   :padding "  "
-   :tag "has:files"))
+  ;; indicators
+  (defvar citar-indicator-notes-icons
+    (citar-indicator-create
+     :symbol (nerd-icons-mdicon
+              "nf-md-notebook"
+              :face 'nerd-icons-blue
+              :v-adjust -0.3)
+     :function #'citar-has-notes
+     :padding "  "
+     :tag "has:notes"))
 
-(setq citar-indicators
-      (list citar-indicator-files-icons
-            citar-indicator-notes-icons
-            citar-indicator-links-icons))
+  (defvar citar-indicator-links-icons
+    (citar-indicator-create
+     :symbol (nerd-icons-octicon
+              "nf-oct-link"
+              :face 'nerd-icons-orange
+              :v-adjust -0.1)
+     :function #'citar-has-links
+     :padding "  "
+     :tag "has:links"))
 
-(require 'citar-org-roam)
-(citar-org-roam-mode 1)
+  (defvar citar-indicator-files-icons
+    (citar-indicator-create
+     :symbol (nerd-icons-faicon
+              "nf-fa-file"
+              :face 'nerd-icons-green
+              :v-adjust -0.1)
+     :function #'citar-has-files
+     :padding "  "
+     :tag "has:files"))
 
-;; use filename renamed by Zotero as title.
-(setq citar-org-roam-note-title-template "${file}")
+  (setq citar-indicators
+        (list citar-indicator-files-icons
+              citar-indicator-notes-icons
+              citar-indicator-links-icons))
+
+  (require 'citar-org-roam)
+  (citar-org-roam-mode 1)
+
+  ;; use filename renamed by Zotero as title.
+  (setq citar-org-roam-note-title-template "${file}")
+  (setq citar-org-roam-capture-template-key "r")
+
+  (advice-add 'citar-create-note
+              :after
+              #'kazure/citar-clean-title))
+
 (defun kazure/citar-clean-title (&rest _args)
   "Clean title generated by citar."
   (when (derived-mode-p 'org-mode)
@@ -601,23 +627,6 @@
             (replace-match new-title t t nil 2))
           ))
       )))
-
-
-(advice-add 'citar-create-note
-            :after
-            #'kazure/citar-clean-title)
-
-(add-to-list 'org-roam-capture-templates
-             '("r" "reference" plain "%?"
-               :target
-               (file+head
-                "reference/${citar-citekey}.org"
-
-                "#+TITLE: ${note-title}\n#+CREATED: %U\n#+FILETAGS:\n\n* Motivation\n* Method\n* Evaluation\n* Limitation\n* Epilogue\n\n"
-                )
-               :unnarrowed t))
-
-(setq citar-org-roam-capture-template-key "r")
 
 ;;; Latex
 (setq org-highlight-latex-and-related '(native latex entities)
@@ -651,18 +660,20 @@
   (interactive)
   (insert "[0-9]"))
 
-(define-key org-cdlatex-mode-map (kbd "C-M-9") 'my/insert-inline-parentheses)
 (define-key global-map (kbd "C-M-9") 'my/insert-inline-parentheses2)
 (define-key global-map (kbd "C-M-0") 'my/insert-number-regex)
-(define-key org-cdlatex-mode-map (kbd "C-M-[") 'my/insert-square-bra-OCDL)
-(define-key org-cdlatex-mode-map (kbd "C-M-{") 'my/insert-inline-braces)
+(with-eval-after-load 'org-cdlatex
+  (define-key org-cdlatex-mode-map (kbd "C-M-9") 'my/insert-inline-parentheses)
+  (define-key org-cdlatex-mode-map (kbd "C-M-[") 'my/insert-square-bra-OCDL)
+  (define-key org-cdlatex-mode-map (kbd "C-M-{") 'my/insert-inline-braces))
 
 ;; ;; preview with C-c C-x C-l
 ;; (setq org-format-latex-options
 ;;       (plist-put org-format-latex-options :scale 0.8))
 ;; Org 公式预览使用 XeLaTeX，以支持中文
 (setq org-latex-compiler "xelatex")
-(add-to-list 'org-latex-packages-alist '("" "amssymb" t))
+(with-eval-after-load 'ox-latex
+  (add-to-list 'org-latex-packages-alist '("" "amssymb" t)))
 
 (with-eval-after-load 'org-latex-preview
   (setq org-latex-preview-preamble
@@ -678,11 +689,9 @@
 
 
 ;;; ox-beamer
-(with-eval-after-load 'ox
-  (require 'ox-beamer))
 (setq org-latex-listings 'minted)
-(define-key org-beamer-mode-map (kbd "<f7>") #'org-beamer-export-to-pdf)
 (with-eval-after-load 'ox-beamer
+  (define-key org-beamer-mode-map (kbd "<f7>") #'org-beamer-export-to-pdf)
   (setq org-latex-text-markup-alist
         '((bold . "\\textbf{%s}")
           (code . protectedtexttt)
@@ -699,26 +708,15 @@
     (format "\\alert{%s}"
             (substring (org-latex--protect-texttt (org-element-property :value verbatim)) 8 -1)))
 
-
   ;; 3. 让 ~code~ 使用默认颜色
   (defun org-latex-code (code _contents _info)
     (format "\\textcolor[HTML]{005F5F}{%s}"
             (org-latex--protect-texttt (org-element-property :value code)))))
 
-(with-eval-after-load 'ox-beamer
-
-
-  ;; 1. *bold* -> 标准加粗 \textbf{...}
-  (defalias 'org-beamer-bold #'org-latex-bold)
-
-  ;; 2. ~code~ -> 自动使用 Emacs 里 org-code 的前景色 + 等宽字体
-)
-
 
 
 ;;; ox-hugo
 
-(require 'ox-hugo)
 (defun my/org-roam-export-hugo-if-blog ()
   "如果当前 Org 文件包含 'blog' 标签且不包含 'draft' 标签，则在保存时自动导出为 Hugo Markdown。"
   (interactive)
@@ -729,6 +727,7 @@
       (if (and (member "blog" tags)
                (not (member "draft" tags)))
           (progn
+            (require 'ox-hugo)
             (let ((org-hugo-base-dir (expand-file-name "~/Public/blog/"))
                   (org-hugo-section "post")
                   (org-hugo-auto-set-last-modified t))
@@ -747,21 +746,13 @@
                                  (format "cd %s && %s" (shell-quote-argument blog-dir) git-command))
     (message "后台发布进程已启动，请查看 *blog_pushing* buffer。")))
 
-(define-key org-mode-map (kbd "C-c b e") #'my/org-roam-export-hugo-if-blog)
-(define-key org-mode-map (kbd "C-c b p") #'my/blog-publish)
-
 ;;; Transclusion
-
-(require 'org-transclusion)
 
 ;; (define-key global-map (kbd "<f12>") #'org-transclusion-add)
 (define-key global-map (kbd "C-c t m") #'org-transclusion-transient-menu)
 (define-key global-map (kbd "C-c t t") #'org-transclusion-mode)
 
 (setq tramp-default-method "scp"
-      vc-ignore-dir-regexp (format "\\(%s\\)\\|\\(%s\\)"
-                                   vc-ignore-dir-regexp
-                                   tramp-file-name-regexp)
       remote-file-name-inhibit-locks t)
 
 ;;; Export
@@ -848,7 +839,8 @@ unwanted space when exporting org-mode to html."
           (funcall delete-link beg end)
           (org-attach-sync)
           (message "已删除失效链接：%s" raw-path)))))))
-(define-key org-mode-map (kbd "C-c y d") #'my/org-delete-attachment-link-and-file)
+(with-eval-after-load 'org
+  (define-key org-mode-map (kbd "C-c y d") #'my/org-delete-attachment-link-and-file))
 
 
 (defun my/org-yank-media ()
@@ -872,8 +864,9 @@ unwanted space when exporting org-mode to html."
                           nil t)
                     (replace-match "[[\\1]]" t)))))))
       (set-marker beg nil))))
-(define-key org-mode-map (kbd "C-c y i") #'my/org-yank-media)
-(define-key org-mode-map (kbd "C-c y y") #'yank-media)
+(with-eval-after-load 'org
+  (define-key org-mode-map (kbd "C-c y i") #'my/org-yank-media)
+  (define-key org-mode-map (kbd "C-c y y") #'yank-media))
 
 
 
