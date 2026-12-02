@@ -1,13 +1,9 @@
 ;; -*- lexical-binding: t; -*-
 
-(require 'yasnippet)
-
-(yas-global-mode 1)
+(add-hook 'prog-mode-hook #'yas-minor-mode)
+(add-hook 'text-mode-hook #'yas-minor-mode)
 
 ;; yasnippet
-(with-eval-after-load 'consult
-
-  (require 'consult-yasnippet)
-  (global-set-key (kbd "M-g y") #'consult-yasnippet))
+(global-set-key (kbd "M-g y") #'consult-yasnippet)
 
 (provide 'init-yasnippet)

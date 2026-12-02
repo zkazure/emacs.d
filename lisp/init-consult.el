@@ -1,7 +1,5 @@
 ;; -*- lexical-binding: t; -*-
 
-(require 'consult)
-
 (with-eval-after-load 'consult
   (define-key global-map
               [remap isearch-forward] #'consult-line)
@@ -63,14 +61,15 @@
 (setq xref-show-xrefs-function #'consult-xref
       xref-show-definitions-function #'consult-xref)
 
-(consult-customize
- consult-theme :preview-key '(:debounce 0.2 any)
- consult-ripgrep consult-git-grep consult-grep consult-man
- consult-bookmark consult-recent-file consult-xref
- consult-source-bookmark consult-source-file-register
- consult-source-recent-file consult-source-project-recent-file
- ;; :preview-key "M-."
- :preview-key '(:debounce 0.4 any))
+(with-eval-after-load 'consult
+  (consult-customize
+   consult-theme :preview-key '(:debounce 0.2 any)
+   consult-ripgrep consult-git-grep consult-grep consult-man
+   consult-bookmark consult-recent-file consult-xref
+   consult-source-bookmark consult-source-file-register
+   consult-source-recent-file consult-source-project-recent-file
+   ;; :preview-key "M-."
+   :preview-key '(:debounce 0.4 any)))
 
 (setq consult-narrow-key "<") ;; "C-+"
 

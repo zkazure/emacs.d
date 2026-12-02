@@ -1,10 +1,8 @@
 ;; -*- lexical-binding: t; -*-
 
-(require 'embark)
 ;; The VC checkout includes this library; archive installs split it out.
-(unless (locate-library "embark-consult")
-  )
-(require 'embark-consult)
+(with-eval-after-load 'embark
+  (require 'embark-consult))
 
 (global-set-key (kbd "C-.") #'embark-act)
 (global-set-key (kbd "C-;") #'embark-dwim)

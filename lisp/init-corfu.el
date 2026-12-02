@@ -1,15 +1,8 @@
 ;; -*- lexical-binding: t; -*-
 
-(require 'corfu)
-(let ((extensions (expand-file-name "extensions/"
-                                    (file-name-directory (locate-library "corfu")))))
+(let ((extensions (expand-file-name "lib/corfu/extensions" user-emacs-directory)))
   (when (file-directory-p extensions)
     (add-to-list 'load-path extensions)))
-;; (require 'corfu-echo)
-;; (require 'corfu-history)
-(require 'corfu-info)
-(require 'corfu-indexed)
-(require 'corfu-popupinfo)
 
 (setq tab-always-indent 'complete)
 (setq completion-cycle-threshold 4)
@@ -31,26 +24,25 @@
                            t))
 
 (setq-default corfu-quit-no-match 'separator)
-(define-key corfu-map (kbd "M-SPC") #'corfu-insert-separator)
 (add-hook 'after-init-hook #'global-corfu-mode)
 
 (with-eval-after-load 'corfu
+  ;; (require 'corfu-echo)
+  ;; (require 'corfu-history)
+  (require 'corfu-info)
+  (require 'corfu-indexed)
+  (require 'corfu-popupinfo)
   (corfu-popupinfo-mode)
-  (corfu-indexed-mode))
-
-(define-key corfu-map (kbd "RET") nil)
-(define-key corfu-map (kbd "C-<tab>") #'corfu-insert)
-(dotimes (i 10)
-  (define-key corfu-map
-              (kbd (format "M-%s" i))
-              (kbd (format "C-%s C-<tab>" i))))
-
-
-
-;; nerd-icon for corfu
-
-(require 'nerd-icons-corfu)
-(with-eval-after-load 'corfu
+  (corfu-indexed-mode)
+  (define-key corfu-map (kbd "M-SPC") #'corfu-insert-separator)
+  (define-key corfu-map (kbd "RET") nil)
+  (define-key corfu-map (kbd "C-<tab>") #'corfu-insert)
+  (dotimes (i 10)
+    (define-key corfu-map
+                (kbd (format "M-%s" i))
+                (kbd (format "C-%s C-<tab>" i))))
+  ;; nerd-icon for corfu
+  (require 'nerd-icons-corfu)
   (add-to-list 'corfu-margin-formatters #'nerd-icons-corfu-formatter))
 
 (provide 'init-corfu)

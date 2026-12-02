@@ -1,6 +1,6 @@
 ;; -*- lexical-binding: t; -*-
 
-(require 'pyim)
+(autoload 'pyim-cregexp-build "pyim-cregexp")
 (setq pyim-cloudim nil)
 (setq pyim-candidates-search-buffer-p nil)
 (setq pyim-enable-shortcode nil)
@@ -21,8 +21,6 @@
     (let ((result (funcall orig-func component)))
       (pyim-cregexp-build result)))
   (advice-add 'orderless-regexp :around #'my-orderless-regexp))
-
-(require 'rime)
 
 (setq rime-translate-keybindings
       '("C-n" "C-p" "C-g" "shift"))
