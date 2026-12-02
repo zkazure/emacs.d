@@ -2,11 +2,9 @@
 
 ;; Use the archive distribution; no VC recipe is configured here.
 
-(require 'csv-mode)
-(require 'color)
-
 (defun csv-highlight (&optional separator)
   (interactive (list (when current-prefix-arg (read-char "Separator: "))))
+  (require 'color)
   (font-lock-mode 1)
   (let* ((separator (or separator ?\,))
          (n (count-matches (string separator) (pos-bol) (pos-eol)))

@@ -24,8 +24,6 @@
 
 (add-hook 'latex-mode-hook 'TeX-fold-mode)
 
-(require 'cdlatex)
-
 (add-hook 'latex-mode-hook 'turn-on-cdlatex)
 
 (with-eval-after-load 'cdlatex
@@ -67,34 +65,33 @@
                                   calc-prefer-frac t
                                   calc-angle-mode rad)))))))
 
-(require 'org-table)
-
 ;; 绑定 orgtbl-mode-map 中的 <tab> 和 TAB 键
 (eval-after-load 'org-table
   '(progn
      (define-key orgtbl-mode-map (kbd "<tab>") #'lazytab-org-table-next-field-maybe)
      (define-key orgtbl-mode-map (kbd "TAB") #'lazytab-org-table-next-field-maybe)))
 
-;; 添加 cdlatex-tab-hook
-(add-hook 'cdlatex-tab-hook 'lazytab-cdlatex-or-orgtbl-next-field 90)
+(with-eval-after-load 'cdlatex
+  ;; 添加 cdlatex-tab-hook
+  (add-hook 'cdlatex-tab-hook 'lazytab-cdlatex-or-orgtbl-next-field 90)
 
-;; 定义 cdlatex 命令
-(add-to-list 'cdlatex-command-alist '("smat" "Insert smallmatrix env"
-                                      "\\left( \\begin{smallmatrix} ? \\end{smallmatrix} \\right)"
-                                      #'lazytab-position-cursor-and-edit
-                                      nil nil t))
-(add-to-list 'cdlatex-command-alist '("bmat" "Insert bmatrix env"
-                                      "\\begin{bmatrix} ? \\end{bmatrix}"
-                                      #'lazytab-position-cursor-and-edit
-                                      nil nil t))
-(add-to-list 'cdlatex-command-alist '("pmat" "Insert pmatrix env"
-                                      "\\begin{pmatrix} ? \\end{pmatrix}"
-                                      #'lazytab-position-cursor-and-edit
-                                      nil nil t))
-(add-to-list 'cdlatex-command-alist '("tbl" "Insert table"
-                                      "\\begin{table}\n\\centering ? \\caption{}\n\\end{table}\n"
-                                      #'lazytab-position-cursor-and-edit
-                                      nil t nil))
+  ;; 定义 cdlatex 命令
+  (add-to-list 'cdlatex-command-alist '("smat" "Insert smallmatrix env"
+                                        "\\left( \\begin{smallmatrix} ? \\end{smallmatrix} \\right)"
+                                        #'lazytab-position-cursor-and-edit
+                                        nil nil t))
+  (add-to-list 'cdlatex-command-alist '("bmat" "Insert bmatrix env"
+                                        "\\begin{bmatrix} ? \\end{bmatrix}"
+                                        #'lazytab-position-cursor-and-edit
+                                        nil nil t))
+  (add-to-list 'cdlatex-command-alist '("pmat" "Insert pmatrix env"
+                                        "\\begin{pmatrix} ? \\end{pmatrix}"
+                                        #'lazytab-position-cursor-and-edit
+                                        nil nil t))
+  (add-to-list 'cdlatex-command-alist '("tbl" "Insert table"
+                                        "\\begin{table}\n\\centering ? \\caption{}\n\\end{table}\n"
+                                        #'lazytab-position-cursor-and-edit
+                                        nil t nil)))
 
 ;; 定义函数
 (defun lazytab-position-cursor-and-edit ()

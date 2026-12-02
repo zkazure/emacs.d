@@ -25,20 +25,18 @@
 (global-set-key (kbd "C-c o b c") #'borg-clone)
 (global-set-key (kbd "C-c o b r") #'borg-remove)
 
-(require 'link-hint)
 (global-set-key (kbd "C-c o l") 'link-hint-open-link)
 (global-set-key (kbd "C-c o L") 'link-hint-copy-link)
 
-(require 'gt)
 (setq gt-langs '(en zh))
-(setq gt-default-translator
-      (gt-translator
-       :taker   (gt-taker)  ; config the Taker
-       :engines (gt-google-engine) ; specify the Engines
-       :render  (gt-posframe-pop-render)))
+(with-eval-after-load 'gt
+  (setq gt-default-translator
+        (gt-translator
+         :taker   (gt-taker)  ; config the Taker
+         :engines (gt-google-engine) ; specify the Engines
+         :render  (gt-posframe-pop-render))))
 (define-key global-map (kbd "C-c l") 'gt-translate)
 
-(require 'olivetti)
 (setq olivetti-style 'fancy
       olivetti-margin-width 5
       olivetti-body-width 90
@@ -47,7 +45,7 @@
           (lambda ()
             (if olivetti-mode
                 (progn
-                  (when diff-hl-mode
+                  (when (bound-and-true-p diff-hl-mode)
                     (setq-local olivetti--diff-hl-was-on t)
                     (diff-hl-mode -1))
                   (when (boundp 'display-fill-column-indicator-mode)
@@ -66,16 +64,17 @@
 ;;; sidebar
 (add-to-list 'load-path (expand-file-name "lib/treemacs/src/elisp" user-emacs-directory))
 (add-to-list 'load-path (expand-file-name "lib/treemacs/src/extra" user-emacs-directory))
-(require 'treemacs)
-(require 'treemacs-magit)
-(require 'treemacs-nerd-icons)
-(treemacs-nerd-icons-config)
-(treemacs-follow-mode t)
-(setq treemacs-width 30)
+(autoload 'treemacs "treemacs" nil t)
+(autoload 'treemacs-select-window "treemacs" nil t)
+(with-eval-after-load 'treemacs
+  (require 'treemacs-magit)
+  (require 'treemacs-nerd-icons)
+  (treemacs-nerd-icons-config)
+  (treemacs-follow-mode t)
+  (setq treemacs-width 30))
 (global-set-key (kbd "C-c o d") #'treemacs-select-window)
 
 
-(require 'imenu-list)
 (setq imenu-list-focus-after-activation nil
       imenu-list-auto-resize t
       imenu-list-size 0.16
@@ -91,8 +90,5 @@
 (keyfreq-mode 1)
 (keyfreq-autosave-mode 1)
 (setq keyfreq-folder "~/.emacs.d/lib/keyfreq/")
-
-
-(require 'emureader)
 
 (provide 'init-misc)
