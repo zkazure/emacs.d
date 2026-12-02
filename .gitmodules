@@ -5,37 +5,17 @@
 	path = lib/ace-window
 	url = https://github.com/abo-abo/ace-window
 	ignore = untracked
-[submodule "aio"]
-	path = lib/aio
-	url = https://github.com/skeeto/emacs-aio
-	ignore = untracked
 [submodule "alert"]
 	path = lib/alert
 	url = https://github.com/jwiegley/alert
-	ignore = untracked
-[submodule "ansi"]
-	path = lib/ansi
-	url = http://github.com/rejeep/ansi
-	ignore = untracked
-[submodule "apheleia"]
-	path = lib/apheleia
-	url = https://github.com/radian-software/apheleia
 	ignore = untracked
 [submodule "async"]
 	path = lib/async
 	url = https://github.com/jwiegley/emacs-async
 	ignore = untracked
-[submodule "atcoder-tools"]
-	path = lib/atcoder-tools
-	url = https://github.com/zkazure/emacs-atcoder-tools.git
-	ignore = untracked
 [submodule "auctex"]
 	path = lib/auctex
 	url = https://git.savannah.gnu.org/git/auctex.git
-	ignore = untracked
-[submodule "auto-compile"]
-	path = lib/auto-compile
-	url = https://github.com/emacscollective/auto-compile
 	ignore = untracked
 [submodule "avy"]
 	path = lib/avy
@@ -72,10 +52,6 @@
 [submodule "closql"]
 	path = lib/closql
 	url = https://github.com/magit/closql.git
-	ignore = untracked
-[submodule "cmake-mode"]
-	path = lib/cmake-mode
-	url = https://github.com/emacsmirror/cmake-mode
 	ignore = untracked
 [submodule "colorful-mode"]
 	path = lib/colorful-mode
@@ -173,10 +149,6 @@
 	path = lib/gntp
 	url = https://github.com/tekai/gntp.el
 	ignore = untracked
-[submodule "go-mode"]
-	path = lib/go-mode
-	url = https://github.com/dominikh/go-mode.el
-	ignore = untracked
 [submodule "google-c-style"]
 	path = lib/google-c-style
 	url = https://github.com/google/styleguide
@@ -221,20 +193,9 @@
 	path = lib/jinx
 	url = https://github.com/minad/jinx
 	ignore = untracked
-[submodule "js2-mode"]
-	path = lib/js2-mode
-	url = https://github.com/mooz/js2-mode
-	ignore = untracked
 [submodule "keyfreq"]
 	path = lib/keyfreq
 	url = https://github.com/suliveevil/keyfreq.git
-[submodule "kirigami"]
-	path = lib/kirigami
-	url = https://github.com/jamescherti/kirigami.el
-[submodule "leetcode"]
-	path = lib/leetcode
-	url = https://github.com/zkazure/leetcode.el.git
-	ignore = untracked
 [submodule "link-hint"]
 	path = lib/link-hint
 	url = https://github.com/noctuid/link-hint.el
@@ -263,10 +224,6 @@
 [submodule "matlab-mode"]
 	path = lib/matlab-mode
 	url = https://github.com/mathworks/Emacs-MATLAB-Mode
-	ignore = untracked
-[submodule "mcp"]
-	path = lib/mcp
-	url = https://github.com/lizqwerscott/mcp.el
 	ignore = untracked
 [submodule "mermaid-mode"]
 	path = lib/mermaid-mode
@@ -314,10 +271,6 @@
 	path = lib/org-appear
 	url = https://github.com/awth13/org-appear
 	ignore = untracked
-[submodule "org-count-words"]
-	path = lib/org-count-words
-	url = https://github.com/zkazure/org-count-words.git
-	ignore = untracked
 [submodule "org-mode"]
 	path = lib/org-mode
 	url = https://git.sr.ht/~bzg/org-mode
@@ -349,9 +302,6 @@
 	path = lib/ox-pandoc
 	url = https://github.com/emacsorphanage/ox-pandoc
 	ignore = untracked
-[submodule "package-lint"]
-	path = lib/package-lint
-	url = https://github.com/purcell/package-lint
 [submodule "parsebib"]
 	path = lib/parsebib
 	url = https://github.com/joostkremers/parsebib
@@ -372,10 +322,6 @@
 	path = lib/posframe
 	url = https://github.com/tumashu/posframe
 	ignore = untracked
-[submodule "projectile"]
-	path = lib/projectile
-	url = https://github.com/bbatsov/projectile
-	ignore = untracked
 [submodule "pyim"]
 	path = lib/pyim
 	url = https://github.com/tumashu/pyim
@@ -392,10 +338,6 @@
 	path = lib/rime
 	url = https://www.github.com/DogLooksGood/emacs-rime
 	ignore = untracked
-[submodule "rust-mode"]
-	path = lib/rust-mode
-	url = https://github.com/rust-lang/rust-mode
-	ignore = untracked
 [submodule "s"]
 	path = lib/s
 	url = https://github.com/magnars/s.el
@@ -403,10 +345,6 @@
 [submodule "simple-httpd"]
 	path = lib/simple-httpd
 	url = https://github.com/skeeto/emacs-web-server
-	ignore = untracked
-[submodule "skewer-mode"]
-	path = lib/skewer-mode
-	url = https://github.com/skeeto/skewer-mode
 	ignore = untracked
 [submodule "spinner"]
 	path = lib/spinner
@@ -445,17 +383,9 @@
 	path = lib/ts
 	url = https://github.com/alphapapa/ts.el
 	ignore = untracked
-[submodule "typescript-mode"]
-	path = lib/typescript-mode
-	url = https://github.com/emacs-typescript/typescript.el
-	ignore = untracked
 [submodule "unfill"]
 	path = lib/unfill
 	url = https://github.com/purcell/unfill
-	ignore = untracked
-[submodule "valign"]
-	path = lib/valign
-	url = https://github.com/casouri/valign
 	ignore = untracked
 [submodule "vertico"]
 	path = lib/vertico
@@ -464,10 +394,6 @@
 [submodule "vertico-child-frame"]
 	path = lib/vertico-child-frame
 	url = https://github.com/zkazure/vertico-child-frame.git
-[submodule "visual-fill-column"]
-	path = lib/visual-fill-column
-	url = https://codeberg.org/joostkremers/visual-fill-column
-	ignore = untracked
 [submodule "visual-regexp"]
 	path = lib/visual-regexp
 	url = https://github.com/zkazure/visual-regexp.el.git
@@ -489,10 +415,6 @@
 	path = lib/wgrep
 	url = https://github.com/mhayashi1120/Emacs-wgrep.git
 	ignore = untracked
-[submodule "which-key-posframe"]
-	path = lib/which-key-posframe
-	url = https://github.com/emacsorphanage/which-key-posframe
-	ignore = untracked
 [submodule "whitespace-cleanup-mode"]
 	path = lib/whitespace-cleanup-mode
 	url = https://github.com/purcell/whitespace-cleanup-mode
@@ -505,21 +427,9 @@
 	path = lib/with-editor
 	url = https://github.com/magit/with-editor.git
 	ignore = untracked
-[submodule "x86-lookup"]
-	path = lib/x86-lookup
-	url = https://github.com/skeeto/x86-lookup
-	ignore = untracked
 [submodule "xr"]
 	path = lib/xr
 	url = https://github.com/mattiase/xr
-	ignore = untracked
-[submodule "yaml"]
-	path = lib/yaml
-	url = https://github.com/zkry/yaml.el
-	ignore = untracked
-[submodule "yaml-mode"]
-	path = lib/yaml-mode
-	url = https://github.com/yoshiki/yaml-mode
 	ignore = untracked
 [submodule "yasnippet"]
 	path = lib/yasnippet
