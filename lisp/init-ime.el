@@ -1,6 +1,6 @@
 ;; -*- lexical-binding: t; -*-
 
-(autoload 'pyim-cregexp-build "pyim-cregexp")
+(autoload 'pyim-cregexp-build "pyim")
 (setq pyim-cloudim nil)
 (setq pyim-candidates-search-buffer-p nil)
 (setq pyim-enable-shortcode nil)

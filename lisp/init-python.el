@@ -1,14 +1,11 @@
 ;; -*- lexical-binding: t; -*-
 
 ;; C-c C-p to open a Python REPL
-(define-key python-ts-mode-map (kbd "M-<return>") #'python-shell-send-statement)
-
 (defun my/python-shell-send-statement-and-next-line (&optional arg)
   "发送当前行的 Python 语句之后向下移动一行"
   (interactive "P")
   (python-shell-send-statement)
   (next-line))
-(define-key python-ts-mode-map (kbd "S-<return>") #'my/python-shell-send-statement-and-next-line)
 
 (defun my/python-shell-send-paragraph-or-above (&optional arg)
   "发送当前上下有空行分隔的代码块（段落）到 Python REPL。
@@ -29,7 +26,11 @@
         (message "已发送代码块: 第 %d 行 -> 第 %d 行"
                  (line-number-at-pos beg)
                  (line-number-at-pos (1- end)))))))
-(define-key python-ts-mode-map (kbd "C-<return>") #'my/python-shell-send-paragraph-or-above)
+
+(with-eval-after-load 'python
+  (define-key python-ts-mode-map (kbd "M-<return>") #'python-shell-send-statement)
+  (define-key python-ts-mode-map (kbd "S-<return>") #'my/python-shell-send-statement-and-next-line)
+  (define-key python-ts-mode-map (kbd "C-<return>") #'my/python-shell-send-paragraph-or-above))
 
 
 (provide 'init-python)
