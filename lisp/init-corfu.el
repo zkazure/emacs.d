@@ -22,7 +22,8 @@
       corfu-on-exact-match nil
       corfu-auto-delay 0.1
       corfu-popupinfo-delay '(0.8 . 0.4)
-      corfu-quit-at-boundary t
+      corfu-separator ?\s
+      corfu-quit-at-boundary 'separator
       global-corfu-modes '((not erc-mode
                                 circe-mode
                                 help-mode
@@ -30,6 +31,7 @@
                            t))
 
 (setq-default corfu-quit-no-match 'separator)
+(define-key corfu-map (kbd "M-SPC") #'corfu-insert-separator)
 (add-hook 'after-init-hook #'global-corfu-mode)
 
 (with-eval-after-load 'corfu
