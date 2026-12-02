@@ -1,8 +1,6 @@
 ;; -*- lexical-binding: t; -*-
 
 ;; Eglot is provided by this Emacs release.
-(require 'eglot)
-(require 'eglot-booster)
 
 ;; `prog-mode-hook' also fires in major modes no LSP server is configured for,
 ;; e.g. emacs-lisp-mode.  There `eglot--lookup-mode' falls back to a nil
@@ -11,21 +9,20 @@
 ;; a warning once per buffer.  Only start Eglot where a server is configured.
 (defun my/eglot-ensure-when-supported ()
   "Call `eglot-ensure' if MAJOR-MODE has a server program in `eglot-server-programs'."
-  (when (cdr (eglot--lookup-mode major-mode))
-    (eglot-ensure)))
+  (unless (derived-mode-p 'emacs-lisp-mode)
+    (require 'eglot)
+    (when (cdr (eglot--lookup-mode major-mode))
+      (eglot-ensure))))
+
+(add-hook 'prog-mode-hook #'my/eglot-ensure-when-supported)
 
 (with-eval-after-load 'eglot
-  (remove-hook 'prog-mode-hook 'eglot-ensure)
-  (add-hook 'prog-mode-hook #'my/eglot-ensure-when-supported)
+  (require 'eglot-booster)
   (setq eglot-booster-io-only t)
   (eglot-booster-mode 1)
-  )
-
-(with-eval-after-load 'eglot
   (setq eglot-autoshutdown t
         eglot-send-changes-idle-time 0.5)
-  (setf (plist-get eglot-events-buffer-config :size) 0)
-  )
+  (setf (plist-get eglot-events-buffer-config :size) 0))
 
 ;; (with-eval-after-load 'eglot
 ;;   (add-to-list 'eglot-server-programs

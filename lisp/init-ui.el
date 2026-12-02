@@ -59,22 +59,21 @@
 
 ;; Use the archive distribution; no VC recipe is configured here.
 
-(require 'breadcrumb)
-(breadcrumb-mode 1)
+(add-hook 'prog-mode-hook #'breadcrumb-local-mode)
 
-(require 'rainbow-delimiters)
 (add-hook 'prog-mode-hook #'rainbow-delimiters-mode)
 
-(require 'jinx)
-(add-hook 'emacs-startup-hook #'global-jinx-mode)
-(add-to-list 'jinx-exclude-regexps '(t "\\cc")) ; 拼写检查忽略中文
+(add-hook 'text-mode-hook #'jinx-mode)
+(add-hook 'prog-mode-hook #'jinx-mode)
+(add-hook 'conf-mode-hook #'jinx-mode)
+(with-eval-after-load 'jinx
+  (add-to-list 'jinx-exclude-regexps '(t "\\cc"))) ; 拼写检查忽略中文
 
 (keymap-global-set "M-$" #'jinx-correct)
 (keymap-global-set "C-M-$" #'jinx-languages)
 
 (setq jinx-languages "en_GB en_US")
 
-(require 'hideshow)
 (add-hook 'prog-mode-hook #'hs-minor-mode)
 (setq hs-allow-nesting t
       hs-show-indicators t

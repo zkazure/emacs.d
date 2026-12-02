@@ -60,8 +60,14 @@
         completions-sort 'historical
         completions-format 'one-column)
 
-(require 'envrc)
-(envrc-global-mode)
+(defun my/envrc-bootstrap ()
+  "Enable `envrc-global-mode' lazily on the first visited file or Dired buffer."
+  (remove-hook 'find-file-hook #'my/envrc-bootstrap)
+  (remove-hook 'dired-mode-hook #'my/envrc-bootstrap)
+  (envrc-global-mode 1)
+  (envrc-mode 1))
+(add-hook 'find-file-hook #'my/envrc-bootstrap)
+(add-hook 'dired-mode-hook #'my/envrc-bootstrap)
 
 ;; save pasteboard before killing
 (setq save-interprogram-paste-before-kill t)
@@ -85,8 +91,7 @@
 (setq global-auto-revert-non-file-buffers t
       auto-revert-verbose nil)
 
-(require 'which-key)
-(which-key-mode)
+(add-hook 'after-init-hook #'which-key-mode)
 
 (when (fboundp 'repeat-mode)
     (progn
@@ -95,7 +100,6 @@
 ;; instead of C-u C-SPC every time
 (setq set-mark-command-repeat-pop t)
 
-(require 'dumb-jump)
 (setq dumb-jump-prefer-searcher 'rg
       xref-show-definitions-function #'consult-xref)
 (add-hook 'xref-backend-functions #'dumb-jump-xref-activate)

@@ -8,9 +8,7 @@
 (use-package compat)
 
 (use-package dash
-  :config (global-dash-fontify-mode))
-
-(use-package eieio)
+  :hook (emacs-lisp-mode . dash-fontify-mode))
 
 (use-package epkg
   :defer t
@@ -39,10 +37,12 @@
 ;;; Long tail
 
 (use-package diff-hl
-  :config
+  :hook ((prog-mode text-mode) . diff-hl-mode)
+  :hook (dired-mode . diff-hl-dired-mode)
+  :init
   (setq diff-hl-draw-borders nil)
-  (global-diff-hl-mode)
-  (add-hook 'magit-post-refresh-hook 'diff-hl-magit-post-refresh t))
+  (with-eval-after-load 'magit
+    (add-hook 'magit-post-refresh-hook 'diff-hl-magit-post-refresh t)))
 
 (use-package diff-mode
   :defer t
@@ -98,7 +98,7 @@
   (add-hook 'prog-mode-hook 'indicate-buffer-boundaries-left))
 
 (use-package recentf
-  :demand t
+  :defer t
   :config (add-to-list 'recentf-exclude "^/\\(?:ssh\\|su\\|sudo\\)?x?:"))
 
 (use-package savehist

@@ -8,8 +8,6 @@
 (winner-mode 1)
 (global-set-key (kbd "C-c w") 'winner-undo)
 
-(require 'ace-window)
-
 (global-set-key (kbd "C-x o") 'ace-window)
 
 (setq aw-keys '(?1 ?2 ?3 ?4 ?5 ?6 ?7 ?8 ?9 ?0))
