@@ -43,16 +43,12 @@
 
 ;;; Go
 
-(defun my/go-indent ()
-  (my/set-indent 4))
-
 (defun my/go-ts-indent ()
   (my/set-indent 4)
   (if (boundp 'go-ts-indent-offset)
       (setq-local go-ts-indent-offset 4)
     (setq-local go-ts-mode-indent-offset 4)))
 
-(add-hook 'go-mode-hook #'my/go-indent)
 (add-hook 'go-ts-mode-hook #'my/go-ts-indent)
 
 
@@ -65,8 +61,7 @@
 
 (my/add-hooks
  '(js-mode-hook
-   js-ts-mode-hook
-   typescript-mode-hook)
+   js-ts-mode-hook)
  #'my/js-indent)
 
 ;;; CSS
@@ -86,10 +81,7 @@
   (my/set-indent 2)
   (setq-local yaml-indent-offset 2))
 
-(my/add-hooks
- '(yaml-mode-hook
-   yaml-ts-mode-hook)
- #'my/yaml-indent)
+(add-hook 'yaml-ts-mode-hook #'my/yaml-indent)
 
 ;;; Shell
 

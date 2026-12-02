@@ -88,20 +88,12 @@
 (require 'which-key)
 (which-key-mode)
 
-(require 'which-key-posframe)
-(which-key-posframe-mode)
-
 (when (fboundp 'repeat-mode)
     (progn
       (add-hook 'after-init-hook 'repeat-mode)))
 ;; be able to C-SPC to keep jump back to last position
 ;; instead of C-u C-SPC every time
 (setq set-mark-command-repeat-pop t)
-
-(require 'projectile)
-(projectile-mode +1)
-;; Recommended keymap prefix on Windows/Linux
-(define-key projectile-mode-map (kbd "C-c p") 'projectile-command-map)
 
 (require 'dumb-jump)
 (setq dumb-jump-prefer-searcher 'rg
@@ -128,7 +120,5 @@
 ;; By default, C-h F is bound to `Info-goto-emacs-command-node'. Helpful
 ;; already links to the manual, if a function is referenced there.
 (global-set-key (kbd "C-h F") #'helpful-function)
-(setq counsel-describe-function-function #'helpful-callable)
-(setq counsel-describe-variable-function #'helpful-variable)
 
 (provide 'init-basic)

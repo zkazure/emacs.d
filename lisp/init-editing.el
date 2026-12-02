@@ -45,7 +45,7 @@
 (define-key symbol-overlay-mode-map (kbd "M-i") 'symbol-overlay-put)
 (define-key symbol-overlay-mode-map (kbd "M-I") 'symbol-overlay-remove-all)
 (define-key symbol-overlay-mode-map (kbd "M-n") 'symbol-overlay-jump-next)
-(define-key symbol-overlay-mode-map (kbd "M-p") 'symbol-overlay-jump-next)
+(define-key symbol-overlay-mode-map (kbd "M-p") 'symbol-overlay-jump-prev)
 ;; (define-key symbol-overlay-map (kbd "M-n") 'symbol-overlay-switch-forward)
 ;; (define-key symbol-overlay-map (kbd "M-p") 'symbol-overlay-switch-backward)
 (defun my/wgrep-safe-replace-all ()
@@ -107,9 +107,6 @@
 (require 'visual-regexp)
 (define-key global-map (kbd "C-c r") 'vr/replace)
 (define-key global-map (kbd "C-c q") 'vr/query-replace)
-;; to use visual-regexp-steroids's isearch instead of the built-in regexp isearch, also include the following lines:
-(define-key esc-map (kbd "C-r") 'vr/isearch-backward) ;; C-M-r
-(define-key esc-map (kbd "C-s") 'vr/isearch-forward) ;; C-M-s
 ;; if you use multiple-cursors, this is for you:
 (with-eval-after-load 'visual-regexp
   (define-key global-map (kbd "C-c M") 'vr/mc-mark))

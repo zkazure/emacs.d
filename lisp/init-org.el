@@ -77,12 +77,6 @@
         ("z" . "src zig")
         ))
 
-(require 'org-count-words)
-;; (add-hook 'org-mode-hook #'org-count-words-mode)
-;; (setq org-count-words-mode-line-format
-;;       '(" WC:%s"
-;;         " WC:%s(R:%s)"))
-
 (require 'org-appear)
 (setq org-hide-emphasis-markers nil
       org-appear-autolinks t
@@ -222,13 +216,6 @@
 (setq org-babel-python-command "python3")
 
 (add-hook 'org-babel-after-execute-hook 'org-display-inline-images)
-
-
-;;; Table
-
-(require 'valign)
-(setq valign-fancy-bar nil)
-(add-hook 'org-mode-hook #'valign-mode)
 
 
 ;;; Roam

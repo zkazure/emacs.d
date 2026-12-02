@@ -40,7 +40,6 @@
 (when (fboundp 'display-line-numbers-mode)
   (setq-default display-line-numbers-width 3)
   (add-hook 'prog-mode-hook 'display-line-numbers-mode)
-  (add-hook 'yaml-mode-hook 'display-line-numbers-mode)
   (add-hook 'yaml-ts-mode-hook 'display-line-numbers-mode)
   )
 
@@ -74,15 +73,6 @@
 (keymap-global-set "C-M-$" #'jinx-languages)
 
 (setq jinx-languages "en_GB en_US")
-
-(require 'visual-fill-column)
-(defun vfc/view-mode (width)
-  "use visual-fill-column to enable a view mode"
-  (interactive)
-  (progn
-    (setq-local visual-fill-column-width width
-                visual-fill-column-center-text t)
-    (visual-fill-column-mode 1)))
 
 (require 'hideshow)
 (add-hook 'prog-mode-hook #'hs-minor-mode)

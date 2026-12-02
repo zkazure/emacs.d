@@ -12,16 +12,6 @@
 
 (use-package eieio)
 
-(use-package auto-compile
-  :config
-  (setq auto-compile-display-buffer               nil)
-  (setq auto-compile-mode-line-counter            t)
-  (setq auto-compile-source-recreate-deletes-dest t)
-  (setq auto-compile-toggle-deletes-nonlib-dest   t)
-  (setq auto-compile-update-autoloads             t)
-  (auto-compile-on-load-mode)
-  (auto-compile-on-save-mode))
-
 (use-package epkg
   :defer t
   :init

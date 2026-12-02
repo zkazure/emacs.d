@@ -25,19 +25,6 @@
 (global-set-key (kbd "C-c o b c") #'borg-clone)
 (global-set-key (kbd "C-c o b r") #'borg-remove)
 
-(require 'leetcode)
-(setq leetcode-prefer-language "cpp"
-      leetcode-save-solutions t
-      leetcode-directory "~/Documents/cs_learning/OI/leetcode"
-      leetcode-code-window-side 'right
-      leetcode-cookie-firefox-profile-dir "~/.config/zen")
-;; (setq leetcode-prefer-tag-display nil)
-;; (global-set-key (kbd "C-c o c") 'leetcode)
-;; (add-hook 'leetcode--problems-mode-hook
-;;           (lambda () (display-line-numbers-mode -1)))
-;; (add-hook 'leetcode--problem-detail-mode-hook
-;;           (lambda () (display-line-numbers-mode -1)))
-
 (require 'link-hint)
 (global-set-key (kbd "C-c o l") 'link-hint-open-link)
 (global-set-key (kbd "C-c o L") 'link-hint-copy-link)
@@ -75,18 +62,11 @@
                   (kill-local-variable 'olivetti--fill-indicator-was-on))))))
 (global-set-key (kbd "C-c o w") #'olivetti-mode)
 
-(require 'atcoder-tools)
-
-(require 'x86-lookup)
-(setq x86-lookup-pdf "~/.emacs.d/x86-lookup/sdm.pdf")
-(global-set-key (kbd "C-h x") #'x86-lookup)
-
 
 ;;; sidebar
 (add-to-list 'load-path (expand-file-name "lib/treemacs/src/elisp" user-emacs-directory))
 (add-to-list 'load-path (expand-file-name "lib/treemacs/src/extra" user-emacs-directory))
 (require 'treemacs)
-(require 'treemacs-projectile)
 (require 'treemacs-magit)
 (require 'treemacs-nerd-icons)
 (treemacs-nerd-icons-config)
@@ -106,26 +86,6 @@
       ediff-window-setup-function #'ediff-setup-windows-plain
       )
 
-(require 'apheleia)
-(add-to-list 'apheleia-mode-alist '(markdown-mode . nil))
-(add-to-list 'apheleia-mode-alist '(org-mode . nil))
-(setf (alist-get 'c-mode apheleia-mode-alist) '(clang-format))
-(setf (alist-get 'c++-mode apheleia-mode-alist) '(clang-format))
-(setf (alist-get 'python-mode apheleia-mode-alist) '(black))
-(setf (alist-get 'go-mode apheleia-mode-alist) '(gofmt))
-;; (setf (alist-get 'js-mode apheleia-mode-alist) '(prettier))
-;; (setf (alist-get 'rust-mode apheleia-mode-alist) '(rustfmt))
-
-
-(require 'kirigami)
-(global-set-key (kbd "C-c k o") 'kirigami-open-fold)     ; Open fold at point
-(global-set-key (kbd "C-c k O") 'kirigami-open-fold-rec) ; Open fold recursively
-(global-set-key (kbd "C-c k r") 'kirigami-open-folds)    ; Open all folds
-(global-set-key (kbd "C-c k c") 'kirigami-close-fold)    ; Close fold at point
-(global-set-key (kbd "C-c k m") 'kirigami-close-folds)   ; Close all folds
-(global-set-key (kbd "C-c k a") 'kirigami-toggle-fold)   ; Toggle fold at point
-
-
 
 (require 'keyfreq)
 (keyfreq-mode 1)
@@ -134,6 +94,5 @@
 
 
 (require 'emureader)
-(require 'package-lint)
 
 (provide 'init-misc)
