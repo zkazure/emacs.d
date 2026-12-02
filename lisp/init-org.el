@@ -5,6 +5,7 @@
 
 (with-eval-after-load 'org
   (require 'init-org-cjk-emphasis)
+  (require 'org-archive)
   (define-key org-mode-map (kbd "C-,") nil)
   (define-key org-mode-map (kbd "M-m") #'kazure/org-special-beginning-of-line)
   (define-key org-mode-map (kbd "C-c n n") #'org-id-get-create)
