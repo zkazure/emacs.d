@@ -31,6 +31,7 @@
 (with-eval-after-load 'cdlatex
   (add-to-list 'cdlatex-math-modify-alist '(?B "\\mathbb" nil t nil nil))
   (add-to-list 'cdlatex-math-modify-alist '(?O "\\mathop" nil t nil nil))
+  (add-to-list 'cdlatex-math-modify-alist '(?p "\\operatorname" nil t nil nil))
   (cdlatex-compute-tables))
 
 (defun my/yas-try-expanding-auto-snippets ()
