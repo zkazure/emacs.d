@@ -3,7 +3,7 @@
 (setenv "LD_PRELOAD" nil)
 (setenv "MALLOC_CONF" nil)
 
-(when initial-window-system
+(when (or initial-window-system (daemonp))
   (load (expand-file-name "early-init-gui.el" user-emacs-directory)
         nil 'nomessage))
 

@@ -11,7 +11,7 @@
 
 (let ((gui-file (expand-file-name "init-gui.el" user-emacs-directory))
       (tui-file (expand-file-name "init-tui.el" user-emacs-directory)))
-  (if (display-graphic-p)
+  (if (or (display-graphic-p) (daemonp))
       (load gui-file)
     (load tui-file)))
 
