@@ -1,8 +1,5 @@
 ;;; early-init.el --- earliest birds               -*- lexical-binding: t -*-
 
-(setenv "LD_PRELOAD" nil)
-(setenv "MALLOC_CONF" nil)
-
 (when (or initial-window-system (daemonp))
   (load (expand-file-name "early-init-gui.el" user-emacs-directory)
         nil 'nomessage))
@@ -25,9 +22,12 @@
 ;; versions, and native compilation is an explicit build step when wanted.
 (setq native-comp-jit-compilation nil)
 
-(unless (fboundp 'igc-info)
-  (setq gc-cons-threshold (* 128 1024 1024)
-        gc-cons-percentage 0.6))
+(setq gc-cons-threshold (* 128 1024 1024)
+      gc-cons-percentage 0.6)
+(add-hook 'emacs-startup-hook
+          (lambda ()
+            (setq gc-cons-threshold (* 16 1024 1024)
+                  gc-cons-percentage 0.1)))
 
 (setq package-enable-at-startup nil)
 
